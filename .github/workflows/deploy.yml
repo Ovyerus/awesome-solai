@@ -1,0 +1,39 @@
+name: Deploy to Wisp
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wisp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+
+      - name: Deploy to Wisp
+        env:
+          WISP_HANDLE: ${{ vars.WISP_HANDLE }}
+          WISPCTL_APP_PASSWORD: ${{ secrets.WISPCTL_APP_PASSWORD }}
+        run: |
+          if [ -z "${WISPCTL_APP_PASSWORD:-}" ]; then
+            echo "::notice::WISPCTL_APP_PASSWORD is not set on this repository; skipping deploy."
+            exit 0
+          fi
+          sh scripts/deploy-wisp.sh

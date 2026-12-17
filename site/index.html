@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awesome Solai — themes, ports and tools</title>
+  <meta name="description" content="A curated list of Solai colour themes, ports and tools.">
+  <link rel="canonical" href="https://awesome.solai.style/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="https://solai.style/downloads/variants/solai-tide-light.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://solai.style/downloads/variants/solai-tide-dark.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--solai-surface-canvas);
+      color: var(--solai-text-primary);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      color: var(--solai-text-emphasis);
+    }
+    .tagline { margin: 0 0 0.75rem; color: var(--solai-text-secondary); }
+    .intro { margin: 0 0 2.5rem; color: var(--solai-text-primary); }
+    a { color: var(--solai-accent-primary); text-decoration: none; }
+    a:hover { color: var(--solai-accent-hover); text-decoration: underline; }
+    h2 {
+      margin: 2.25rem 0 0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--solai-text-muted);
+      border-bottom: 1px solid var(--solai-border-subtle);
+      padding-bottom: 0.4rem;
+    }
+    ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+    li.card {
+      background: var(--solai-surface-panel);
+      border: 1px solid var(--solai-border-subtle);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .entry-name { font-weight: 600; color: var(--solai-text-emphasis); }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--solai-border-subtle);
+      color: var(--solai-text-muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Awesome Solai</h1>
+      <p class="tagline">A curated list of Solai colour themes, ports and tools.</p>
+    </header>
+    <p class="intro">
+      <a href="https://solai.style">Solai</a> is a fork of
+      <a href="https://github.com/be5invis/vscode-theme-dolch">Dolch</a>:
+      five colour themes — Tide, Ember, Dusk, Viridian and Bloom — each in
+      light and dark, for editors, terminals and the web.
+    </p>
+
+    <section>
+      <h2>Official</h2>
+      <ul>
+        <li class="card">
+          <a class="entry-name" href="https://github.com/Ovyerus/solai">Solai</a> —
+          the main repository: editor themes, terminal ports, CSS, JSON and
+          Tailwind tokens for all five flavours. Palette explorer, colour guide
+          and downloads at <a href="https://solai.style">solai.style</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ports &amp; themes</h2>
+      <ul>
+        <li class="card">
+          <a class="entry-name" href="https://tangled.org/tsivinsky.com/tangled-solai-theme">tangled-solai-theme</a> —
+          Solai themes for <a href="https://tangled.org">Tangled</a>: the
+          official variant CSS mapped onto Tangled's theme variables, one file
+          per flavour covering light and dark.
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/Ovyerus/awesome-solai">GitHub</a> ·
+        <a href="https://github.com/Ovyerus/awesome-solai/blob/main/CONTRIBUTING.md">Contributing</a> ·
+        Content licensed <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
