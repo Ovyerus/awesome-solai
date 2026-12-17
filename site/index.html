@@ -1,103 +1,538 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Awesome Solai — themes, ports and tools</title>
   <meta name="description" content="A curated list of Solai colour themes, ports and tools.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#101416">
   <link rel="canonical" href="https://awesome.solai.style/">
-  <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="https://solai.style/downloads/variants/solai-tide-light.css">
-  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://solai.style/downloads/variants/solai-tide-dark.css">
+  <link rel="icon" href="https://solai.style/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Awesome Solai">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Awesome Solai — themes, ports and tools">
+  <meta property="og:description" content="A curated list of Solai colour themes, ports and tools.">
+  <meta property="og:url" content="https://awesome.solai.style/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Awesome Solai — themes, ports and tools">
+  <meta name="twitter:description" content="A curated list of Solai colour themes, ports and tools.">
+  <link rel="preload" href="https://solai.style/assets/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var mode = "dark";
+      try {
+        var stored = localStorage.getItem("awesome-solai.mode");
+        if (stored === "light" || stored === "dark") mode = stored;
+      } catch (error) {}
+      document.documentElement.dataset.mode = mode;
+    })();
+  </script>
   <style>
+    /*!
+    Solai Tide tokens vendored from the official variant downloads on 2026-12-17:
+    https://solai.style/downloads/variants/solai-tide-dark.css
+    https://solai.style/downloads/variants/solai-tide-light.css
+
+    Original Dolch notice:
+    Copyright 2017-2021 Renzhi Li (a.k.a Belleve Invis)
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    */
+    html[data-mode="dark"] {
+      color-scheme: dark;
+      --solai-surface-canvas: #101416;
+      --solai-surface-panel: #222527;
+      --solai-surface-raised: #343739;
+      --solai-surface-hover: #464A4C;
+      --solai-border-subtle: #464A4C;
+      --solai-border-strong: #84888A;
+      --solai-text-primary: #C7CBCE;
+      --solai-text-emphasis: #DFE3E6;
+      --solai-text-secondary: #B0B4B7;
+      --solai-text-muted: #9A9EA0;
+      --solai-text-disabled: #6F7375;
+      --solai-accent-primary: #00ACCE;
+      --solai-accent-hover: #38C3E5;
+      --solai-accent-highlight: #7BF2FF;
+      --solai-accent-ink: #101416;
+      --solai-accent-secondary: #3EC6C4;
+      --solai-selection-background: #00ACCE50;
+      --solai-status-success: #5FC886;
+      --solai-status-success-background: #00411B;
+      --solai-status-warning: #CDB253;
+      --solai-status-warning-background: #423600;
+      --solai-status-danger: #FF9285;
+      --solai-status-danger-background: #641E1B;
+      --solai-status-info: #67B8FF;
+      --solai-status-info-background: #00396E;
+      --solai-support-orange: #F3A161;
+      --solai-support-chartreuse: #9CC061;
+      --solai-support-spring: #00CCB5;
+      --solai-support-cyan: #00CBE4;
+      --solai-support-violet: #BBA6FF;
+      --solai-support-magenta: #F095E1;
+      --solai-support-rose: #FF8CB2;
+    }
+    html[data-mode="light"] {
+      color-scheme: light;
+      --solai-surface-canvas: #EDF1F4;
+      --solai-surface-panel: #DFE4E6;
+      --solai-surface-raised: #CDD1D4;
+      --solai-surface-hover: #B8BCBF;
+      --solai-border-subtle: #A1A5A7;
+      --solai-border-strong: #626668;
+      --solai-text-primary: #2A2D2F;
+      --solai-text-emphasis: #191C1E;
+      --solai-text-secondary: #3B3F41;
+      --solai-text-muted: #4E5254;
+      --solai-text-disabled: #767A7C;
+      --solai-accent-primary: #006283;
+      --solai-accent-hover: #005476;
+      --solai-accent-highlight: #005476;
+      --solai-accent-ink: #E4E9EB;
+      --solai-accent-secondary: #006465;
+      --solai-selection-background: #00628350;
+      --solai-status-success: #00652A;
+      --solai-status-success-background: #A3E6B7;
+      --solai-status-warning: #655400;
+      --solai-status-warning-background: #ECD595;
+      --solai-status-danger: #9C2D2A;
+      --solai-status-danger-background: #FFC1B6;
+      --solai-status-info: #004C9F;
+      --solai-status-info-background: #B0D9FF;
+      --solai-support-orange: #874300;
+      --solai-support-chartreuse: #395F00;
+      --solai-support-spring: #005948;
+      --solai-support-cyan: #005974;
+      --solai-support-violet: #56489F;
+      --solai-support-magenta: #8A317E;
+      --solai-support-rose: #9F2154;
+    }
+  </style>
+  <style>
+    /* Sora: Copyright 2019 The Sora Project Authors, SIL OFL 1.1 · Iosevka Solai: SIL OFL 1.1.
+       Both served from solai.style; notices live in the solai repository. */
+    @font-face {
+      font-family: "Sora";
+      src: url("https://solai.style/assets/fonts/Sora.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Iosevka Solai";
+      src: url("https://solai.style/assets/fonts/IosevkaSolai-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
     body {
       margin: 0;
       background: var(--solai-surface-canvas);
       color: var(--solai-text-primary);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      font: 16px/1.6 "Sora", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-    header h1 {
-      margin: 0 0 0.25rem;
-      font-size: 2rem;
+    @media (max-width: 650px) { body { font-size: 14px; } }
+    ::selection { background: var(--solai-selection-background); color: var(--solai-text-emphasis); }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--solai-accent-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--solai-accent-highlight);
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1280px;
+      width: calc(100% - 96px);
+      margin-inline: auto;
+    }
+    @media (max-width: 1000px) { .wrap { width: calc(100% - 56px); } }
+    @media (max-width: 650px) { .wrap { width: calc(100% - 36px); } }
+
+    .skip {
+      position: fixed;
+      top: -100px;
+      left: 20px;
+      z-index: 30;
+      border-radius: 2px;
+      background: var(--solai-accent-primary);
+      color: var(--solai-accent-ink);
+      padding: 12px;
+    }
+    .skip:focus { top: 12px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 86px;
+      background: var(--solai-surface-canvas);
+      border-bottom: 1px solid var(--solai-border-subtle);
+      padding: 0 48px;
+    }
+    @media (max-width: 1000px) { .site-header { padding: 0 28px; } }
+    @media (max-width: 900px) {
+      .site-header { height: auto; min-height: 86px; flex-wrap: wrap; gap-y: 10px; padding: 16px 28px; }
+    }
+    @media (max-width: 650px) { .site-header { gap: 10px; padding: 16px 18px; } }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      width: 3.15em;
+      flex-shrink: 0;
+      font-size: 28px;
       color: var(--solai-text-emphasis);
     }
-    .tagline { margin: 0 0 0.75rem; color: var(--solai-text-secondary); }
-    .intro { margin: 0 0 2.5rem; color: var(--solai-text-primary); }
-    a { color: var(--solai-accent-primary); text-decoration: none; }
-    a:hover { color: var(--solai-accent-hover); text-decoration: underline; }
-    h2 {
-      margin: 2.25rem 0 0;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--solai-text-muted);
-      border-bottom: 1px solid var(--solai-border-subtle);
-      padding-bottom: 0.4rem;
+    .wordmark svg { display: block; width: 100%; height: auto; }
+    .wordmark:hover { color: var(--solai-accent-hover); }
+    @media (max-width: 650px) { .wordmark { font-size: 25px; } }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
     }
-    ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
-    li.card {
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border-bottom: 2px solid transparent;
+      padding: 6px 0;
+    }
+    @media (max-width: 650px) { .site-nav { gap: 16px; } }
+
+    .appearance-control {
+      display: inline-flex;
+      flex-shrink: 0;
+      gap: 4px;
+      border-radius: 2px;
+      border: 1px solid var(--solai-border-strong);
       background: var(--solai-surface-panel);
-      border: 1px solid var(--solai-border-subtle);
-      border-radius: 10px;
-      padding: 0.9rem 1.2rem;
-      margin-bottom: 0.75rem;
+      padding: 3px;
     }
-    .entry-name { font-weight: 600; color: var(--solai-text-emphasis); }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1rem;
+    .appearance-control button {
+      min-width: 44px;
+      border-radius: 2px;
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      font: 12px/normal "Sora", ui-sans-serif, sans-serif;
+      color: var(--solai-text-primary);
+      cursor: pointer;
+    }
+    .appearance-control button:disabled { cursor: wait; }
+    .appearance-control button[aria-pressed="true"] {
+      background: var(--solai-accent-primary);
+      color: var(--solai-accent-ink);
+    }
+    .appearance-control button[aria-pressed="false"]:hover {
+      background: var(--solai-surface-raised);
+      color: var(--solai-text-emphasis);
+    }
+    @media (max-width: 650px) { .appearance-control button { padding: 8px 6px; } }
+
+    .hero { padding-top: 110px; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(44px, 6.5vw, 84px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--solai-text-emphasis);
+    }
+    .hero p {
+      margin: 24px 0 0;
+      max-width: 70%;
+      font-size: clamp(20px, 2.2vw, 29px);
+      line-height: 1.4;
+      letter-spacing: -0.03em;
+      color: var(--solai-text-emphasis);
+    }
+    @media (max-width: 650px) { .hero { padding-top: 70px; } .hero p { max-width: 100%; font-size: 20px; } }
+
+    .section { padding-top: 80px; }
+    @media (max-width: 650px) { .section { padding-top: 50px; } }
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      margin: 27px 0 38px;
       border-top: 1px solid var(--solai-border-subtle);
+      padding: 19px 0;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(29px, 3.4vw, 46px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      color: var(--solai-text-emphasis);
+    }
+    @media (max-width: 1000px) { .section-heading { gap: 30px; } }
+    @media (max-width: 650px) {
+      .section-heading { display: block; margin: 22px 0 25px; padding: 15px 0; }
+      .section-heading h2 { font-size: 31px; }
+    }
+
+    .about p.lead {
+      margin: 0;
+      max-width: 880px;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.5;
+      letter-spacing: -0.035em;
+      color: var(--solai-text-emphasis);
+    }
+    .about p.sub {
+      margin: 24px 0 0;
+      max-width: 760px;
+      font-size: clamp(16px, 1.6vw, 20px);
+      line-height: 1.8;
+      color: var(--solai-text-secondary);
+    }
+    .inline-link {
+      text-decoration: underline;
+      text-decoration-color: var(--solai-accent-primary);
+      text-underline-offset: 5px;
+    }
+    .inline-link:hover { color: var(--solai-accent-hover); }
+
+    .entry {
+      border: 1px solid var(--solai-border-strong);
+      border-radius: 2px;
+      background: var(--solai-surface-canvas);
+      overflow: hidden;
+    }
+    .entry + .entry { margin-top: 24px; }
+    .entry-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 39px;
+      border-bottom: 1px solid var(--solai-border-subtle);
+      background: var(--solai-surface-panel);
+      padding: 9px 16px;
+      font: 12px/1.4 "Iosevka Solai", ui-monospace, monospace;
+      color: var(--solai-text-secondary);
+    }
+    .entry-dots {
+      flex-shrink: 0;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--solai-border-strong);
+    }
+    @media (max-width: 450px) { .entry-dots { display: none; } }
+    .entry-body { padding: 20px 24px; }
+    .entry-body p { margin: 0; line-height: 1.7; }
+    .entry-name { font-weight: 600; color: var(--solai-text-emphasis); }
+    .entry-name:hover { color: var(--solai-accent-hover); }
+
+    .site-footer { padding-top: 110px; padding-bottom: 35px; }
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 50px;
+    }
+    .footer-top .wordmark { font-size: 55px; }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px 24px;
+    }
+    .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border-radius: 2px;
+      font: 12px "Iosevka Solai", ui-monospace, monospace;
+      color: var(--solai-text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .footer-nav a:hover { color: var(--solai-accent-primary); }
+    .footer-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 25px;
+      border-top: 1px solid var(--solai-border-subtle);
+      padding-top: 25px;
+      font-size: 9px;
+      letter-spacing: 0.06em;
       color: var(--solai-text-muted);
-      font-size: 0.875rem;
+    }
+    .footer-meta p { margin: 0; line-height: 1.9; }
+    .footer-meta a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 650px) {
+      .site-footer { padding-top: 70px; }
+      .footer-top { padding-bottom: 25px; }
+      .footer-top .wordmark { font-size: 43px; }
+      .footer-meta { display: block; font-size: 8px; }
+      .footer-meta p { margin: 16px 0; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="https://solai.style" aria-label="Solai home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2390 900" fill="currentColor" role="img" aria-label="Solai" style="--wordmark-accent: var(--solai-accent-primary)">
+        <metadata>Solai wordmark. Lettering outlined from Sora Medium (weight 500), Copyright 2019 The Sora Project Authors, SIL Open Font License 1.1. Font source and license: https://github.com/sora-xor/sora-font.</metadata>
+        <g>
+          <path d="M271.5 806.5Q162.75 806.5 102.375 760.375Q42 714.25 39.25 633.25H146.75Q149.25 662.75 178.125 687.875Q207 713 272.5 713Q329.25 713 361.125 691.25Q393 669.5 393 635.75Q393 605.75 369.25 588.5Q345.5 571.25 290.25 565.5L237.25 560Q153.75 551.25 105.25 511.375Q56.75 471.5 56.75 402.75Q56.75 349.25 83.75 312Q110.75 274.75 158.5 255.125Q206.25 235.5 268.25 235.5Q363.5 235.5 422.5 277.625Q481.5 319.75 484 401.75H376.5Q374.75 371.5 347.625 350.25Q320.5 329 267.75 329Q218 329 191.375 349Q164.75 369 164.75 400.25Q164.75 428 184.75 444Q204.75 460 250.25 465L303.25 470.5Q394.25 480 447.625 520.75Q501 561.5 501 633.25Q501 685 472 724.125Q443 763.25 391.375 784.875Q339.75 806.5 271.5 806.5Z" />
+          <path d="M806.25 808.5Q735.5 808.5 681.5 785Q627.5 761.5 590.25 722.125Q553 682.75 534 633.25Q515 583.75 515 531V511.5Q515 458.25 534.625 408.125Q554.25 358 592 318.625Q629.75 279.25 683.75 256.125Q737.75 233 806.25 233Q875 233 928.875 256.125Q982.75 279.25 1020.5 318.625Q1058.25 358 1077.875 408.125Q1097.5 458.25 1097.5 511.5V531Q1097.5 583.75 1078.5 633.25Q1059.5 682.75 1022.25 722.125Q985 761.5 931 785Q877 808.5 806.25 808.5ZM806.25 706Q861.75 706 900.5 681.625Q939.25 657.25 959.625 615.375Q980 573.5 980 521.25Q980 467.75 959.125 425.875Q938.25 384 899.375 359.75Q860.5 335.5 806.25 335.5Q752.75 335.5 713.5 359.75Q674.25 384 653.375 425.875Q632.5 467.75 632.5 521.25Q632.5 573.5 652.875 615.375Q673.25 657.25 712.125 681.625Q751 706 806.25 706Z" />
+          <path d="M1162 790V60H1279.5V790ZM1091 150V60H1279.5V150Z" />
+          <path d="M1701.75 790V629.5H1682.25V447.5Q1682.25 396.75 1656.5 371.125Q1630.75 345.5 1579.5 345.5Q1551.5 345.5 1517.5 346.5Q1483.5 347.5 1450.75 348.75Q1418 350 1393 352V251Q1415.5 249 1442.125 247.375Q1468.75 245.75 1497.125 245.125Q1525.5 244.5 1551 244.5Q1633.75 244.5 1687.625 265.375Q1741.5 286.25 1768.125 331.75Q1794.75 377.25 1794.75 452.75V790ZM1526.75 804Q1467.25 804 1423.375 783.375Q1379.5 762.75 1355.5 723.625Q1331.5 684.5 1331.5 629.5Q1331.5 571.25 1358.875 533.125Q1386.25 495 1437.5 475.875Q1488.75 456.75 1559.25 456.75H1694.75V534.25H1556.25Q1503.5 534.25 1475.25 559.875Q1447 585.5 1447 626.25Q1447 666.75 1475.25 691.625Q1503.5 716.5 1556.25 716.5Q1587.75 716.5 1615.625 705Q1643.5 693.5 1661.875 666.125Q1680.25 638.75 1682.25 590.5L1712.25 629Q1707.25 686 1684.75 724.75Q1662.25 763.5 1622.75 783.75Q1583.25 804 1526.75 804Z" />
+          <path d="M1908.25 790V251.5H2025.75V790ZM1829.25 341.5V251.5H2025.75V341.5ZM1947.125 176Q1910.75 176 1893.25 156.875Q1875.75 137.75 1875.75 108.25Q1875.75 78.75 1893.28 59.625Q1910.81 40.5 1947 40.5Q1983.5 40.5 2000.875 59.625Q2018.25 78.75 2018.25 108.25Q2018.25 137.75 2000.875 156.875Q1983.5 176 1947.125 176Z" />
+        </g>
+        <path d="M2231 21.6V257.4M2113.1 139.5H2348.9M2147.633 56.133L2314.367 222.867M2147.633 222.867L2314.367 56.133" fill="none" stroke="var(--wordmark-accent, #00ACCE)" stroke-width="18" />
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="https://github.com/Ovyerus/awesome-solai/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a>
+      <a href="https://github.com/Ovyerus/awesome-solai" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="appearance-control" role="group" aria-label="Colour mode">
+      <button type="button" data-mode-option="dark" aria-pressed="true" disabled>Dark</button>
+      <button type="button" data-mode-option="light" aria-pressed="false" disabled>Light</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-label="Awesome Solai introduction">
       <h1>Awesome Solai</h1>
-      <p class="tagline">A curated list of Solai colour themes, ports and tools.</p>
-    </header>
-    <p class="intro">
-      <a href="https://solai.style">Solai</a> is a fork of
-      <a href="https://github.com/be5invis/vscode-theme-dolch">Dolch</a>:
-      five colour themes — Tide, Ember, Dusk, Viridian and Bloom — each in
-      light and dark, for editors, terminals and the web.
-    </p>
-
-    <section>
-      <h2>Official</h2>
-      <ul>
-        <li class="card">
-          <a class="entry-name" href="https://github.com/Ovyerus/solai">Solai</a> —
-          the main repository: editor themes, terminal ports, CSS, JSON and
-          Tailwind tokens for all five flavours. Palette explorer, colour guide
-          and downloads at <a href="https://solai.style">solai.style</a>.
-        </li>
-      </ul>
+      <p>A curated list of Solai colour themes, ports and tools.</p>
     </section>
 
-    <section>
-      <h2>Ports &amp; themes</h2>
-      <ul>
-        <li class="card">
-          <a class="entry-name" href="https://tangled.org/tsivinsky.com/tangled-solai-theme">tangled-solai-theme</a> —
-          Solai themes for <a href="https://tangled.org">Tangled</a>: the
-          official variant CSS mapped onto Tangled's theme variables, one file
-          per flavour covering light and dark.
-        </li>
-      </ul>
+    <section class="about wrap section" aria-label="About Solai">
+      <p class="lead">Solai is a fork of <a class="inline-link" href="https://github.com/be5invis/vscode-theme-dolch" target="_blank" rel="noreferrer">Dolch</a>: five colour themes — Tide, Ember, Dusk, Viridian and Bloom — each in light and dark, for editors, terminals and the web.</p>
+      <p class="sub">This list tracks ports, adaptations and tools built on top of it.</p>
     </section>
 
-    <footer>
-      <p>
-        <a href="https://github.com/Ovyerus/awesome-solai">GitHub</a> ·
-        <a href="https://github.com/Ovyerus/awesome-solai/blob/main/CONTRIBUTING.md">Contributing</a> ·
-        Content licensed <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.
-      </p>
-    </footer>
+    <section class="wrap section" aria-label="Official">
+      <div class="section-heading">
+        <h2>Official</h2>
+      </div>
+      <article class="entry">
+        <header class="entry-chrome">
+          <span class="entry-dots" aria-hidden="true">● ● ●</span>
+          <span>GITHUB · OYVERUS/SOLAI</span>
+        </header>
+        <div class="entry-body">
+          <p>
+            <a class="entry-name" href="https://github.com/Ovyerus/solai" target="_blank" rel="noreferrer">Solai</a> —
+            the main repository: editor themes, terminal ports, CSS, JSON and Tailwind tokens for all five
+            flavours. Palette explorer, colour guide and downloads at
+            <a class="inline-link" href="https://solai.style" target="_blank" rel="noreferrer">solai.style</a>.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section" aria-label="Ports and themes">
+      <div class="section-heading">
+        <h2>Ports &amp; themes</h2>
+      </div>
+      <article class="entry">
+        <header class="entry-chrome">
+          <span class="entry-dots" aria-hidden="true">● ● ●</span>
+          <span>TANGLED · TSIVINSKY.COM</span>
+        </header>
+        <div class="entry-body">
+          <p>
+            <a class="entry-name" href="https://tangled.org/tsivinsky.com/tangled-solai-theme" target="_blank" rel="noreferrer">tangled-solai-theme</a> —
+            Solai themes for <a class="inline-link" href="https://tangled.org" target="_blank" rel="noreferrer">Tangled</a>:
+            the official variant CSS mapped onto Tangled's theme variables, one file per flavour covering
+            light and dark.
+          </p>
+        </div>
+      </article>
+    </section>
   </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-top">
+      <a class="wordmark" href="#" aria-label="Awesome Solai — back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2390 900" fill="currentColor" role="img" aria-label="Solai" style="--wordmark-accent: var(--solai-accent-primary)">
+          <metadata>Solai wordmark. Lettering outlined from Sora Medium (weight 500), Copyright 2019 The Sora Project Authors, SIL Open Font License 1.1.</metadata>
+          <g>
+            <path d="M271.5 806.5Q162.75 806.5 102.375 760.375Q42 714.25 39.25 633.25H146.75Q149.25 662.75 178.125 687.875Q207 713 272.5 713Q329.25 713 361.125 691.25Q393 669.5 393 635.75Q393 605.75 369.25 588.5Q345.5 571.25 290.25 565.5L237.25 560Q153.75 551.25 105.25 511.375Q56.75 471.5 56.75 402.75Q56.75 349.25 83.75 312Q110.75 274.75 158.5 255.125Q206.25 235.5 268.25 235.5Q363.5 235.5 422.5 277.625Q481.5 319.75 484 401.75H376.5Q374.75 371.5 347.625 350.25Q320.5 329 267.75 329Q218 329 191.375 349Q164.75 369 164.75 400.25Q164.75 428 184.75 444Q204.75 460 250.25 465L303.25 470.5Q394.25 480 447.625 520.75Q501 561.5 501 633.25Q501 685 472 724.125Q443 763.25 391.375 784.875Q339.75 806.5 271.5 806.5Z" />
+            <path d="M806.25 808.5Q735.5 808.5 681.5 785Q627.5 761.5 590.25 722.125Q553 682.75 534 633.25Q515 583.75 515 531V511.5Q515 458.25 534.625 408.125Q554.25 358 592 318.625Q629.75 279.25 683.75 256.125Q737.75 233 806.25 233Q875 233 928.875 256.125Q982.75 279.25 1020.5 318.625Q1058.25 358 1077.875 408.125Q1097.5 458.25 1097.5 511.5V531Q1097.5 583.75 1078.5 633.25Q1059.5 682.75 1022.25 722.125Q985 761.5 931 785Q877 808.5 806.25 808.5ZM806.25 706Q861.75 706 900.5 681.625Q939.25 657.25 959.625 615.375Q980 573.5 980 521.25Q980 467.75 959.125 425.875Q938.25 384 899.375 359.75Q860.5 335.5 806.25 335.5Q752.75 335.5 713.5 359.75Q674.25 384 653.375 425.875Q632.5 467.75 632.5 521.25Q632.5 573.5 652.875 615.375Q673.25 657.25 712.125 681.625Q751 706 806.25 706Z" />
+            <path d="M1162 790V60H1279.5V790ZM1091 150V60H1279.5V150Z" />
+            <path d="M1701.75 790V629.5H1682.25V447.5Q1682.25 396.75 1656.5 371.125Q1630.75 345.5 1579.5 345.5Q1551.5 345.5 1517.5 346.5Q1483.5 347.5 1450.75 348.75Q1418 350 1393 352V251Q1415.5 249 1442.125 247.375Q1468.75 245.75 1497.125 245.125Q1525.5 244.5 1551 244.5Q1633.75 244.5 1687.625 265.375Q1741.5 286.25 1768.125 331.75Q1794.75 377.25 1794.75 452.75V790ZM1526.75 804Q1467.25 804 1423.375 783.375Q1379.5 762.75 1355.5 723.625Q1331.5 684.5 1331.5 629.5Q1331.5 571.25 1358.875 533.125Q1386.25 495 1437.5 475.875Q1488.75 456.75 1559.25 456.75H1694.75V534.25H1556.25Q1503.5 534.25 1475.25 559.875Q1447 585.5 1447 626.25Q1447 666.75 1475.25 691.625Q1503.5 716.5 1556.25 716.5Q1587.75 716.5 1615.625 705Q1643.5 693.5 1661.875 666.125Q1680.25 638.75 1682.25 590.5L1712.25 629Q1707.25 686 1684.75 724.75Q1662.25 763.5 1622.75 783.75Q1583.25 804 1526.75 804Z" />
+            <path d="M1908.25 790V251.5H2025.75V790ZM1829.25 341.5V251.5H2025.75V341.5ZM1947.125 176Q1910.75 176 1893.25 156.875Q1875.75 137.75 1875.75 108.25Q1875.75 78.75 1893.28 59.625Q1910.81 40.5 1947 40.5Q1983.5 40.5 2000.875 59.625Q2018.25 78.75 2018.25 108.25Q2018.25 137.75 2000.875 156.875Q1983.5 176 1947.125 176Z" />
+          </g>
+          <path d="M2231 21.6V257.4M2113.1 139.5H2348.9M2147.633 56.133L2314.367 222.867M2147.633 222.867L2314.367 56.133" fill="none" stroke="var(--wordmark-accent, #00ACCE)" stroke-width="18" />
+        </svg>
+      </a>
+      <nav class="footer-nav" aria-label="Resources">
+        <a href="https://github.com/Ovyerus/awesome-solai/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a>
+        <a href="https://github.com/Ovyerus/awesome-solai" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <p>
+        List content licensed <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a> ·
+        Palettes from <a href="https://solai.style" target="_blank" rel="noreferrer">Solai</a>, based on
+        <a href="https://github.com/be5invis/vscode-theme-dolch" target="_blank" rel="noreferrer">Dolch by Renzhi Li</a> (MIT) ·
+        Fonts: <a href="https://github.com/sora-xor/sora-font" target="_blank" rel="noreferrer">Sora</a> ·
+        <a href="https://github.com/Ovyerus/iosevka-solai" target="_blank" rel="noreferrer">Iosevka Solai</a>.
+      </p>
+      <a href="#">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll("[data-mode-option]");
+      function apply(mode) {
+        document.documentElement.dataset.mode = mode;
+        try { localStorage.setItem("awesome-solai.mode", mode); } catch (error) {}
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.modeOption === mode));
+          button.disabled = false;
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () { apply(button.dataset.modeOption); });
+      });
+      apply(document.documentElement.dataset.mode || "dark");
+    })();
+  </script>
 </body>
 </html>
